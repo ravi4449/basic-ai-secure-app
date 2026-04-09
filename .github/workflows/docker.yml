@@ -1,0 +1,24 @@
+name: Docker Build and Run
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Create .env file
+        run: |
+          echo "GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}" > .env
+
+      - name: Build Docker Image
+        run: docker build -t basic-ai-app .
+
+      - name: Run Container
+        run: docker run -d -p 8000:8000 --env-file .env basic-ai-app
