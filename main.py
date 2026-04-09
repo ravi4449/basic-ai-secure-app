@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 from config import GROQ_API_KEY
-
+#
 app = FastAPI()
 
 class QueryRequest(BaseModel):
